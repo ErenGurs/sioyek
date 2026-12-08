@@ -211,6 +211,8 @@ unix:!mac:!android {
 
 mac {
     QMAKE_CXXFLAGS += -std=c++17
+    # Qt 6.7.2's qyieldcpu.h calls __yield() without declaring it on newer Apple clang
+    contains(QMAKE_HOST.arch, arm64): QMAKE_CXXFLAGS += -include arm_acle.h
     LIBS += -ldl -L$$PWD/mupdf/build/release -lmupdf -lmupdf-third -lmupdf-threads -lz
     CONFIG+=sdk_no_version_check
     QMAKE_MACOSX_DEPLOYMENT_TARGET = 15

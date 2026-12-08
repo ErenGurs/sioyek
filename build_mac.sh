@@ -23,6 +23,9 @@ else
 	qmake "CONFIG+=non_portable" pdf_viewer_build_config.pro
 fi
 
+# Qt 6.7.2's .prl files still link the AGL framework, which was removed from newer macOS SDKs
+sed -i '' 's/-framework AGL//g' Makefile
+
 make -j$MAKE_PARALLEL
 
 rm -rf build 2> /dev/null
